@@ -17,8 +17,4 @@ Pode usar a extensão "Live Sass Compiller" OU rodar o comando via npm ou yarn
 
 # Começando
 
-![Imagem](../img/image.png)
-
----
-
-![Imagem](../img/imag02e.png)
+![teste](img/image.png)

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Em Breve — YOKAI PKG</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Sora:wght@300;400;500;600&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    .particle {
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+      opacity: 0;
+      animation: particle-rise 4s ease-in infinite;
+    }
+    @keyframes particle-rise {
+      0%   { opacity: 0; transform: translateY(0) scale(0); }
+      10%  { opacity: 0.6; }
+      80%  { opacity: 0.2; }
+      100% { opacity: 0; transform: translateY(-200px) scale(1.5); }
+    }
+    .maint-subtitle code {
+      font-family: 'Fira Code', monospace;
+      font-size: 0.9em;
+      color: #c084fc;
+      background: rgba(147,51,234,0.12);
+      padding: 0.1em 0.4em;
+      border-radius: 4px;
+    }
+    .maint-user {
+      font-family: 'Fira Code', monospace;
+      font-size: 0.85rem;
+      color: #4a5568;
+      position: relative;
+      z-index: 1;
+    }
+    .maint-user span { color: #c084fc; }
+  </style>
+</head>
+<body>
+  <div class="cursor-glow"></div>
+
+  <div class="maintenance-page">
+    <div class="maintenance-bg" id="particle-container"></div>
+
+    <div class="maint-logo">YOKAI</div>
+    <div class="maint-code">// dashboard &nbsp; — &nbsp; status: em construção</div>
+
+    <div class="maint-title">EM BREVE</div>
+
+    <p class="maint-subtitle">
+      Sua área logada está sendo preparada com muito carinho.
+      Por enquanto, explore a <a href="index.html" style="color:#c084fc">landing page</a>
+      ou aguarde as novidades.
+    </p>
+
+    <div class="maint-progress">
+      <div class="maint-progress__bar"></div>
+    </div>
+
+    <div id="maint-user-info" class="maint-user"></div>
+
+    <div class="maint-back">
+      <a href="index.html" class="btn btn-outline">← Voltar ao início</a>
+    </div>
+  </div>
+
+  <script>
+    // Cursor glow
+    const cg = document.querySelector('.cursor-glow');
+    document.addEventListener('mousemove', e => {
+      cg.style.left = e.clientX + 'px';
+      cg.style.top  = e.clientY + 'px';
+    });
+
+    // Show logged user
+    try {
+      const session = JSON.parse(sessionStorage.getItem('yokai_session'));
+      if (session) {
+        document.getElementById('maint-user-info').innerHTML =
+          `logado como <span>@${session.username}</span>`;
+      }
+    } catch {}
+
+    // Floating particles
+    const container = document.getElementById('particle-container');
+    function spawnParticle() {
+      const p = document.createElement('div');
+      p.className = 'particle';
+      const size = Math.random() * 6 + 2;
+      const hue = Math.random() > 0.5 ? '270' : '320'; // purple or pink
+      p.style.cssText = `
+        width: ${size}px;
+        height: ${size}px;
+        background: hsl(${hue}, 70%, 60%);
+        left: ${Math.random() * 100}%;
+        bottom: ${Math.random() * 30}%;
+        animation-delay: ${Math.random() * 3}s;
+        animation-duration: ${3 + Math.random() * 3}s;
+      `;
+      container.appendChild(p);
+      setTimeout(() => p.remove(), 6000);
+    }
+
+    setInterval(spawnParticle, 300);
+  </script>
+</body>
+</html>

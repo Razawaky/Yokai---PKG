@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>YOKAI — Anime Package Manager</title>
+  <meta name="description" content="Busca, instala e compila forks de apps com temas de anime direto do terminal." />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Sora:wght@300;400;500;600&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- Mouse cursor glow -->
+  <div class="cursor-glow"></div>
+
+  <!-- ============================================================
+       NAVBAR
+  ============================================================ -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-inner">
+      <div class="nav-logo">YOKAI</div>
+
+      <ul class="nav-links">
+        <li><a href="#sobre">Sobre</a></li>
+        <li><a href="#exemplos">Exemplos</a></li>
+        <li><a href="#vantagens">Vantagens</a></li>
+        <li><a href="#showcase">Showcase</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <a href="cadastro.html" class="btn btn-ghost">Cadastro</a>
+        <a href="login.html" class="btn btn-primary">Login</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ============================================================
+       HERO
+  ============================================================ -->
+  <section id="hero" class="hero">
+    <div class="hero__bg">
+      <div class="orb orb--1 parallax-layer"></div>
+      <div class="orb orb--2 parallax-layer"></div>
+      <div class="orb orb--3 parallax-layer"></div>
+      <div class="grid-overlay"></div>
+    </div>
+
+    <div class="hero__content">
+      <div class="hero__badge">
+        <span>⚡</span>
+        <span>v1.0.0-beta &nbsp;·&nbsp; open-source</span>
+      </div>
+
+      <h1 class="hero__title">
+        YO<span class="accent-word">KAI</span>
+      </h1>
+
+      <p class="hero__subtitle">
+        O gerenciador de pacotes do submundo dos animes.
+        Busca, instala e compila forks de aplicativos com temas anime
+        diretamente do terminal.
+      </p>
+
+      <div class="hero__actions">
+        <a href="#sobre" class="btn btn-primary btn-lg">
+          ▶ Começar agora
+        </a>
+        <a href="#exemplos" class="btn btn-outline btn-lg">
+          Ver exemplos
+        </a>
+      </div>
+
+      <!-- Terminal demo -->
+      <div class="hero__terminal">
+        <div class="terminal">
+          <div class="terminal__header">
+            <span class="dot dot--red"></span>
+            <span class="dot dot--yellow"></span>
+            <span class="dot dot--green"></span>
+            <span class="terminal__title">yokai — terminal</span>
+          </div>
+          <div class="terminal__body">
+            <span class="terminal__line">
+              <span class="prompt">~/projetos</span>
+              <span class="cmd"> $ </span>
+              <span id="t-cmd-1" style="opacity:0"></span>
+            </span>
+            <span class="output" id="t-out-1a" style="opacity:0"></span>
+            <span class="output package" id="t-out-1b" style="opacity:0"></span>
+            <span class="output package" id="t-out-1c" style="opacity:0"></span>
+            <span class="output package" id="t-out-1d" style="opacity:0"></span>
+            <span class="terminal__line" style="margin-top: 0.5rem">
+              <span class="prompt">~/projetos</span>
+              <span class="cmd"> $ </span>
+              <span id="t-cmd-2" style="opacity:0"></span>
+            </span>
+            <span class="output" id="t-out-2a" style="opacity:0"></span>
+            <span class="output" id="t-out-2b" style="opacity:0"></span>
+            <span class="output success" id="t-out-2c" style="opacity:0"></span>
+            <span class="terminal__line">
+              <span class="prompt">~/projetos</span>
+              <span class="cmd"> $ </span>
+              <span class="cursor"></span>
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       STATS BAR
+  ============================================================ -->
+  <div class="stats-bar">
+    <div class="stats-inner">
+      <div class="stat reveal">
+        <div class="stat__value" data-count="4800" data-suffix="+">4800+</div>
+        <div class="stat__label">Pacotes disponíveis</div>
+      </div>
+      <div class="stat reveal">
+        <div class="stat__value" data-count="38000" data-suffix="+">38000+</div>
+        <div class="stat__label">Usuários ativos</div>
+      </div>
+      <div class="stat reveal">
+        <div class="stat__value" data-count="120" data-suffix="+">120+</div>
+        <div class="stat__label">Contribuidores</div>
+      </div>
+      <div class="stat reveal">
+        <div class="stat__value" data-count="99" data-suffix="%">99%</div>
+        <div class="stat__label">Uptime do repositório</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       SOBRE
+  ============================================================ -->
+  <section id="sobre" class="section">
+    <div class="container">
+      <div class="section__header reveal">
+        <div class="section__tag">sobre</div>
+        <h2 class="section__title">
+          O que é o <span class="highlight">YOKAI</span>?
+        </h2>
+        <p class="section__desc">
+          YOKAI é um gerenciador de pacotes open-source que te dá acesso
+          ao ecossistema de forks de apps com temas de anime mantidos pela
+          comunidade.
+        </p>
+      </div>
+
+      <div class="feature-grid">
+
+        <div class="feature-card">
+          <div class="feature-card__icon">🔍</div>
+          <h3 class="feature-card__title">Busca Inteligente</h3>
+          <p class="feature-card__desc">
+            Encontre forks pelo nome do anime, tipo de app ou tag da
+            comunidade. Filtros avançados com suporte a regex.
+          </p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-card__icon">⚡</div>
+          <h3 class="feature-card__title">Build Automático</h3>
+          <p class="feature-card__desc">
+            O YOKAI detecta dependências, compila e instala forks
+            automaticamente — sem configuração manual.
+          </p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-card__icon">🦊</div>
+          <h3 class="feature-card__title">Forks Verificados</h3>
+          <p class="feature-card__desc">
+            Todo pacote passa por revisão da comunidade antes de entrar
+            no repositório oficial. Zero malware.
+          </p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-card__icon">🔄</div>
+          <h3 class="feature-card__title">Updates Contínuos</h3>
+          <p class="feature-card__desc">
+            Receba notificações quando um pacote instalado receber update.
+            Rollback com um único comando.
+          </p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-card__icon">🌐</div>
+          <h3 class="feature-card__title">Multi-plataforma</h3>
+          <p class="feature-card__desc">
+            Linux, macOS e Windows (via WSL). Suporte nativo a
+            arquiteturas x64 e ARM.
+          </p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-card__icon">🛡️</div>
+          <h3 class="feature-card__title">Ambientes Isolados</h3>
+          <p class="feature-card__desc">
+            Instale pacotes em ambientes isolados (sandboxes) sem
+            poluir seu sistema principal.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       EXEMPLOS
+  ============================================================ -->
+  <section id="exemplos" class="section">
+    <div class="container">
+      <div class="section__header reveal">
+        <div class="section__tag">exemplos</div>
+        <h2 class="section__title">
+          <span class="highlight">Simples</span> como deve ser
+        </h2>
+        <p class="section__desc">
+          Três comandos. Qualquer fork. Qualquer máquina.
+        </p>
+      </div>
+
+      <div class="examples-layout">
+        <div class="example-info">
+          <h3>Comandos principais</h3>
+          <p>
+            O YOKAI foi desenhado para ser intuitivo. Se você já usou
+            <code style="color:#c084fc;font-family:'Fira Code',monospace;font-size:0.85em">apt</code>,
+            <code style="color:#c084fc;font-family:'Fira Code',monospace;font-size:0.85em">brew</code> ou
+            <code style="color:#c084fc;font-family:'Fira Code',monospace;font-size:0.85em">npm</code>,
+            vai se sentir em casa em menos de 5 minutos.
+          </p>
+
+          <ul class="cmd-list">
+            <li>
+              <code>yokai search &lt;nome&gt;</code>
+              — Busca pacotes no repositório
+            </li>
+            <li>
+              <code>yokai install &lt;pacote&gt;</code>
+              — Instala e compila um fork
+            </li>
+            <li>
+              <code>yokai update</code>
+              — Atualiza todos os pacotes
+            </li>
+            <li>
+              <code>yokai remove &lt;pacote&gt;</code>
+              — Remove um pacote instalado
+            </li>
+            <li>
+              <code>yokai build --custom</code>
+              — Compila seu próprio fork
+            </li>
+            <li>
+              <code>yokai list</code>
+              — Lista pacotes instalados
+            </li>
+          </ul>
+        </div>
+
+        <div class="example-terminal">
+          <div class="terminal">
+            <div class="terminal__header">
+              <span class="dot dot--red"></span>
+              <span class="dot dot--yellow"></span>
+              <span class="dot dot--green"></span>
+              <span class="terminal__title">exemplos — yokai</span>
+            </div>
+            <div class="terminal__body">
+              <span class="terminal__line">
+                <span class="prompt">~</span>
+                <span class="cmd"> $ yokai search </span>
+                <span class="flag">--tag nvim</span>
+              </span>
+              <span class="output">→ 18 pacotes encontrados (tag: nvim)</span>
+              <span class="output package">&nbsp; attack-on-titan-nvim &nbsp; v1.4.2</span>
+              <span class="output package">&nbsp; jujutsu-nvim &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; v3.0.1</span>
+              <span class="output package">&nbsp; demon-slayer-nvim &nbsp;&nbsp;&nbsp; v2.1.0</span>
+              <span class="output">&nbsp; ... e mais 15 pacotes</span>
+              <br/>
+              <span class="terminal__line">
+                <span class="prompt">~</span>
+                <span class="cmd"> $ yokai install </span>
+                <span class="flag">jujutsu-nvim</span>
+              </span>
+              <span class="output">↓ clonando github.com/weeb-devs/jujutsu-nvim</span>
+              <span class="output">⚙ detectando dependências... (lua, plenary)</span>
+              <span class="output">⚙ compilando...</span>
+              <span class="output success">✓ jujutsu-nvim v3.0.1 instalado!</span>
+              <br/>
+              <span class="terminal__line">
+                <span class="prompt">~</span>
+                <span class="cmd"> $ yokai build </span>
+                <span class="flag">--custom ./meu-fork</span>
+              </span>
+              <span class="output">⚙ analisando estrutura do projeto...</span>
+              <span class="output success">✓ pacote pronto para publicar!</span>
+              <span class="terminal__line">
+                <span class="prompt">~</span>
+                <span class="cmd"> $ </span>
+                <span class="cursor"></span>
+              </span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       VANTAGENS
+  ============================================================ -->
+  <section id="vantagens" class="section">
+    <div class="container">
+      <div class="section__header reveal">
+        <div class="section__tag">vantagens</div>
+        <h2 class="section__title">
+          Por que usar o <span class="highlight">YOKAI</span>?
+        </h2>
+        <p class="section__desc">
+          Mais do que um gerenciador de pacotes — é um ecossistema vivo
+          mantido por otakus devs.
+        </p>
+      </div>
+
+      <div class="advantages-grid">
+
+        <div class="advantage-card">
+          <div class="advantage-card__number">01</div>
+          <h3 class="advantage-card__title">Zero configuração</h3>
+          <p class="advantage-card__desc">
+            Instale o YOKAI com um comando e comece a usar imediatamente.
+            Sem arquivos de config complexos.
+          </p>
+        </div>
+
+        <div class="advantage-card">
+          <div class="advantage-card__number">02</div>
+          <h3 class="advantage-card__title">Build inteligente</h3>
+          <p class="advantage-card__desc">
+            Detecção automática de dependências, versões de compilador
+            e flags de build por ambiente.
+          </p>
+        </div>
+
+        <div class="advantage-card">
+          <div class="advantage-card__number">03</div>
+          <h3 class="advantage-card__title">Comunidade ativa</h3>
+          <p class="advantage-card__desc">
+            Mais de 38.000 usuários. Novos forks adicionados toda semana
+            por contribuidores ao redor do mundo.
+          </p>
+        </div>
+
+        <div class="advantage-card">
+          <div class="advantage-card__number">04</div>
+          <h3 class="advantage-card__title">Rollback instantâneo</h3>
+          <p class="advantage-card__desc">
+            Voltou para uma versão antiga com <code style="color:#c084fc">yokai rollback</code>.
+            Histórico completo de versões preservado.
+          </p>
+        </div>
+
+        <div class="advantage-card">
+          <div class="advantage-card__number">05</div>
+          <h3 class="advantage-card__title">Open Source</h3>
+          <p class="advantage-card__desc">
+            100% código aberto. Auditável, extensível e livre. Contribua
+            no GitHub e faça parte da história.
+          </p>
+        </div>
+
+        <div class="advantage-card">
+          <div class="advantage-card__number">06</div>
+          <h3 class="advantage-card__title">Segurança primeiro</h3>
+          <p class="advantage-card__desc">
+            Checksums SHA-256, assinaturas GPG e análise estática
+            automatizada em todos os pacotes.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SHOWCASE
+  ============================================================ -->
+  <section id="showcase" class="section">
+    <div class="container">
+      <div class="section__header reveal">
+        <div class="section__tag">showcase</div>
+        <h2 class="section__title">
+          Pacotes em <span class="highlight">destaque</span>
+        </h2>
+        <p class="section__desc">
+          Clique em um pacote para copiar o comando de instalação.
+        </p>
+      </div>
+
+      <div class="packages-grid">
+
+        <div class="package-card">
+          <div class="package-card__header">
+            <span class="package-card__name">jujutsu-nvim</span>
+            <span class="package-card__version">v3.0.1</span>
+          </div>
+          <p class="package-card__desc">
+            Configuração completa do Neovim com tema Jujutsu Kaisen.
+            Inclui colorscheme, ícones e statusbar customizada.
+          </p>
+          <div class="package-card__tags">
+            <span class="pkg-tag pkg-tag--pink">nvim</span>
+            <span class="pkg-tag pkg-tag--cyan">jujutsu-kaisen</span>
+            <span class="pkg-tag pkg-tag--purple">lua</span>
+          </div>
+          <div class="package-card__install">
+            yokai install <span>jujutsu-nvim</span>
+          </div>
+        </div>
+
+        <div class="package-card">
+          <div class="package-card__header">
+            <span class="package-card__name">aot-discord</span>
+            <span class="package-card__version">v2.5.3</span>
+          </div>
+          <p class="package-card__desc">
+            Mod do Discord com tema Attack on Titan. Vallhalla theme,
+            ícones de Scout Regiment e custom CSS.
+          </p>
+          <div class="package-card__tags">
+            <span class="pkg-tag pkg-tag--pink">discord</span>
+            <span class="pkg-tag pkg-tag--cyan">attack-on-titan</span>
+          </div>
+          <div class="package-card__install">
+            yokai install <span>aot-discord</span>
+          </div>
+        </div>
+
+        <div class="package-card">
+          <div class="package-card__header">
+            <span class="package-card__name">kimetsu-zsh</span>
+            <span class="package-card__version">v1.2.0</span>
+          </div>
+          <p class="package-card__desc">
+            Tema ZSH inspirado em Demon Slayer. Prompt customizado,
+            aliases úteis e autocompleção turbo.
+          </p>
+          <div class="package-card__tags">
+            <span class="pkg-tag pkg-tag--pink">zsh</span>
+            <span class="pkg-tag pkg-tag--cyan">demon-slayer</span>
+            <span class="pkg-tag pkg-tag--purple">shell</span>
+          </div>
+          <div class="package-card__install">
+            yokai install <span>kimetsu-zsh</span>
+          </div>
+        </div>
+
+        <div class="package-card">
+          <div class="package-card__header">
+            <span class="package-card__name">chainsaw-vscode</span>
+            <span class="package-card__version">v4.1.2</span>
+          </div>
+          <p class="package-card__desc">
+            Tema VS Code Chainsaw Man. Dark com tons de vermelho
+            sangue e ícones personalizados.
+          </p>
+          <div class="package-card__tags">
+            <span class="pkg-tag pkg-tag--pink">vscode</span>
+            <span class="pkg-tag pkg-tag--cyan">chainsaw-man</span>
+          </div>
+          <div class="package-card__install">
+            yokai install <span>chainsaw-vscode</span>
+          </div>
+        </div>
+
+        <div class="package-card">
+          <div class="package-card__header">
+            <span class="package-card__name">mha-spotify</span>
+            <span class="package-card__version">v1.0.5</span>
+          </div>
+          <p class="package-card__desc">
+            Fork do Spicetify com tema My Hero Academia. Inclui
+            Plus Ultra mode: animações e efeitos visuais extras.
+          </p>
+          <div class="package-card__tags">
+            <span class="pkg-tag pkg-tag--pink">spotify</span>
+            <span class="pkg-tag pkg-tag--cyan">my-hero-academia</span>
+            <span class="pkg-tag pkg-tag--purple">spicetify</span>
+          </div>
+          <div class="package-card__install">
+            yokai install <span>mha-spotify</span>
+          </div>
+        </div>
+
+        <div class="package-card">
+          <div class="package-card__header">
+            <span class="package-card__name">oshi-btop</span>
+            <span class="package-card__version">v2.3.0</span>
+          </div>
+          <p class="package-card__desc">
+            Fork do btop++ com tema Oshi no Ko. Monitor de recursos
+            do sistema com estilo idol.
+          </p>
+          <div class="package-card__tags">
+            <span class="pkg-tag pkg-tag--pink">btop</span>
+            <span class="pkg-tag pkg-tag--cyan">oshi-no-ko</span>
+            <span class="pkg-tag pkg-tag--purple">terminal</span>
+          </div>
+          <div class="package-card__install">
+            yokai install <span>oshi-btop</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       FOOTER
+  ============================================================ -->
+  <footer class="footer">
+    <div class="footer__inner">
+      <div>
+        <div class="footer__logo">YOKAI</div>
+        <div class="footer__tagline">// anime package manager</div>
+      </div>
+
+      <nav class="footer__links">
+        <a href="#sobre">Sobre</a>
+        <a href="#exemplos">Docs</a>
+        <a href="#vantagens">Vantagens</a>
+        <a href="#showcase">Showcase</a>
+        <a href="cadastro.html">Cadastro</a>
+      </nav>
+
+      <div class="footer__copy">
+        Feito com ⚡ e muito café &nbsp;·&nbsp;
+        <span>YOKAI PKG</span> é um projeto fictício criado para fins educacionais &nbsp;·&nbsp;
+        &copy; 2025
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

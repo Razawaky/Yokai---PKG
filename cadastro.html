@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cadastro — YOKAI PKG</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Sora:wght@300;400;500;600&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-8px); }
+      40%, 80% { transform: translateX(8px); }
+    }
+  </style>
+</head>
+<body>
+  <div class="cursor-glow"></div>
+
+  <div class="auth-page">
+    <div class="auth-bg"></div>
+
+    <div class="auth-card">
+      <div class="auth-card__logo">
+        <a href="index.html">
+          <span class="logo-text">YOKAI</span>
+          <span class="logo-sub">// anime package manager</span>
+        </a>
+      </div>
+
+      <h2 class="auth-card__title">Criar conta</h2>
+      <p class="auth-card__desc">Junte-se à comunidade. É grátis.</p>
+
+      <div class="form-success" id="success-msg"></div>
+
+      <form id="form-cadastro" novalidate>
+
+        <div class="form-group">
+          <label for="username">Usuário</label>
+          <input
+            type="text"
+            id="username"
+            name="username"
+            placeholder="seu_username"
+            autocomplete="username"
+          />
+          <div class="form-error" id="err-username"></div>
+        </div>
+
+        <div class="form-group">
+          <label for="email">E-mail</label>
+          <input
+            type="email"
+            id="email"
+            name="email"
+            placeholder="voce@email.com"
+            autocomplete="email"
+          />
+          <div class="form-error" id="err-email"></div>
+        </div>
+
+        <div class="form-group">
+          <label for="password">Senha</label>
+          <input
+            type="password"
+            id="password"
+            name="password"
+            placeholder="mínimo 6 caracteres"
+            autocomplete="new-password"
+          />
+          <div class="form-error" id="err-password"></div>
+        </div>
+
+        <div class="form-group">
+          <label for="confirm">Confirmar senha</label>
+          <input
+            type="password"
+            id="confirm"
+            name="confirm"
+            placeholder="repita a senha"
+            autocomplete="new-password"
+          />
+          <div class="form-error" id="err-confirm"></div>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-lg btn-full" id="btn-submit">
+          Criar conta
+        </button>
+
+      </form>
+
+      <div class="divider"><span>ou</span></div>
+
+      <div class="auth-footer">
+        Já tem uma conta? <a href="login.html">Fazer login</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const cg = document.querySelector('.cursor-glow');
+    document.addEventListener('mousemove', e => {
+      cg.style.left = e.clientX + 'px';
+      cg.style.top  = e.clientY + 'px';
+    });
+  </script>
+  <script src="js/auth.js"></script>
+</body>
+</html>

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login — YOKAI PKG</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Sora:wght@300;400;500;600&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-8px); }
+      40%, 80% { transform: translateX(8px); }
+    }
+    .err-global {
+      font-size: 0.82rem;
+      color: #f87171;
+      text-align: center;
+      padding: 0.6rem;
+      background: rgba(248, 113, 113, 0.08);
+      border: 1px solid rgba(248, 113, 113, 0.2);
+      border-radius: 6px;
+      margin-bottom: 1rem;
+      font-family: 'Fira Code', monospace;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="cursor-glow"></div>
+
+  <div class="auth-page">
+    <div class="auth-bg"></div>
+
+    <div class="auth-card">
+      <div class="auth-card__logo">
+        <a href="index.html">
+          <span class="logo-text">YOKAI</span>
+          <span class="logo-sub">// anime package manager</span>
+        </a>
+      </div>
+
+      <h2 class="auth-card__title">Acessar conta</h2>
+      <p class="auth-card__desc">Bem-vindo de volta, yokai.</p>
+
+      <div class="err-global form-error" id="err-global"></div>
+
+      <form id="form-login" novalidate>
+
+        <div class="form-group">
+          <label for="identifier">Usuário ou e-mail</label>
+          <input
+            type="text"
+            id="identifier"
+            name="identifier"
+            placeholder="usuario ou email"
+            autocomplete="username"
+          />
+          <div class="form-error" id="err-identifier"></div>
+        </div>
+
+        <div class="form-group">
+          <label for="password">Senha</label>
+          <input
+            type="password"
+            id="password"
+            name="password"
+            placeholder="sua senha"
+            autocomplete="current-password"
+          />
+          <div class="form-error" id="err-password"></div>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-lg btn-full" style="margin-top: 0.5rem">
+          Entrar
+        </button>
+
+      </form>
+
+      <div class="divider"><span>ou</span></div>
+
+      <div class="auth-footer">
+        Não tem conta? <a href="cadastro.html">Criar agora</a>
+        &nbsp;·&nbsp;
+        <a href="index.html">← Voltar</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const cg = document.querySelector('.cursor-glow');
+    document.addEventListener('mousemove', e => {
+      cg.style.left = e.clientX + 'px';
+      cg.style.top  = e.clientY + 'px';
+    });
+  </script>
+  <script src="js/auth.js"></script>
+</body>
+</html>

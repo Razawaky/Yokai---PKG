@@ -14,3 +14,11 @@ Pode usar a extensão "Live Sass Compiller" OU rodar o comando via npm ou yarn
 
 ## npm install -g sass
 ### sass --watch css/style.scss css/style.css
+
+# Começando
+
+![Imagem](../img/image.png)
+
+---
+
+![Imagem](../img/imag02e.png)
